@@ -1,0 +1,35 @@
+<!-- for displaying in UI -->
+<!-- <div class="mt-4" style="margin-left: 25px;">
+<p>{{this.profileForm.value.name}}</p>
+<p>{{this.profileForm.value.email}}</p>
+<p>{{this.profileForm.value.password}}</p>
+</div> -->
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <h2 style="color: rgb(220, 236, 236);text-align: center;font-size: 27px;">Login Page</h2>
+
+  <div class="control-row">
+    <div class="control no-margin">
+      <label>Username</label>
+      <!-- <input  id="email" type="email" [formControl]="form.controls.email" />
+      This is one way of binding using formControl directive using propertybinding -->
+      <input type="text" formControlName="username" style="max-width: 100%;" placeholder="Enter your Username">
+     <div *ngIf="form.get('username')?.touched && form.get('username')?.invalid">
+     <span class="control-error">Username is required (atleast 5 characters)</span>
+    </div>
+    </div>
+    <div class="control">
+      <label>Password</label>
+      <input  type="password" formControlName="password" style="max-width: 100%;" placeholder="Enter your Password"/>
+  <p *ngIf="passwordIsInvalid" class="control-error">Please enter valid password (at least 8 characters), 
+    must contain one Capital letter, a digit and special character</p>
+    </div>
+<div class="" style="margin-top: 33px;">
+  <label>
+    <input type="checkbox" formControlName="terms"><span style="color: rgb(220, 236, 236);margin-bottom: 12px;"> Remember Me</span>
+    </label>
+</div>
+    <button class="button" [disabled]="form.invalid">Login</button>
+  </div>
+
+
+</form>

@@ -1,0 +1,11 @@
+.heading{
+margin-top: 10px;
+margin-left: 10px;
+}
+.formGap{
+    margin-left: 25px;
+.button{
+    display: flex;
+    gap: 20px;
+}
+}

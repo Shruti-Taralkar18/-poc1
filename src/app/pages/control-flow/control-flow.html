@@ -1,0 +1,106 @@
+<p>control-flow works!</p>
+<br>
+<div class="row">
+    <div class="col-6">
+        <ul>
+            @for (item of cityList; track $index) {
+                <li>{{item}}</li>
+            }
+        </ul>
+    </div>
+    <div class="col-6">
+        <ul>
+            <li *ngFor="let city of cityList">{{city}}</li>
+        </ul>
+    </div>
+    </div>
+    <div class="row">
+    <div class="col-3">
+        @if(isTextVisible()){
+            <input type="text" placeholder="Enter Name">
+        }
+        @else {
+            <p>TextBox is Hidden</p>
+        }
+    </div>
+    <div class="col-3">
+        <input *ngIf="isTextVisible()" type="text" placeholder="Enter Name">
+    </div>
+    <div class="col-3">
+        <button class="btn btn-success" (click)="showText()">Show</button>
+        <button class="btn btn-danger" (click)="hideText()">Hide</button>     
+    </div>
+    <div class="col-3">
+        {{isText}}
+        <br>
+        {{isTextVisible()}}
+    </div>
+</div>
+<hr style="border: 1px solid black;">
+<div class="row mt-4 p-2">
+    <div class="col-3">
+        <select [(ngModel)]="selectedCaste" class="form-select">
+            <option>ABC Caste</option>
+            <option>DEF Caste</option>
+            <option>GHI Caste</option>
+            <option>Other</option>
+        </select>
+    </div>
+    <div class="col-3">
+        @if(selectedCaste=='Other'){
+<input type="text" class="form-control" placeholder="Other Caste">
+        }@else if (selectedCaste=='DEF Caste'){
+            <span>DEF</span>
+        }
+        @else if (selectedCaste=='GHI Caste'){
+            <span>GHI</span>
+        }
+        @else if(selectedCaste=='ABC Caste'){
+            <span>ABC</span>
+        }
+        @else{
+            <span>Enter Caste</span>
+        }
+    </div>
+</div>
+<div class="row mt-2">
+    <div class="col-4">
+        @if(isStudentActive()==true){
+<span class="text-success">Student is Active</span>
+        }
+        @else {
+<span class="text-danger">Student is not Active</span>
+        }
+    </div>
+    <div class="col-4">
+        <button (click)="changeStatus(true)" class="btn btn-success">Make Active</button>
+        <button (click)="changeStatus(false)" class="btn btn-warning mx-2">Make Deactive</button>
+    </div>
+</div>
+<hr style="border:1px solid;">
+<div class="row mt-4">
+    <div class="col-4">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Sr.No</th>
+                    <th>Name</th>
+                    <th>City</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (item of studentList; track $index) {
+                    <tr>
+                    <td>{{$index+1}}</td>
+                    <td>{{item.name}}</td>
+                    <td>{{item.city}}</td>
+                    <td>{{item.status?'Active':'Deactive'}}
+                        {{item.status}}
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

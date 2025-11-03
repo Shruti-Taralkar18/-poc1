@@ -1,0 +1,12 @@
+<h3 class="heading">Reactive Form using FormControl</h3>
+<br>
+<form class="formGap">
+    <input type="text" placeholder="Enter Name" [formControl]="name">
+    <br><br>
+    <input type="password" placeholder="Enter Password" [formControl]="password">
+    <br><br>
+    <div class="button">
+    <button type="button" (click)="displayValue()">Login</button>
+    <button type="button" (click)="setValues()">Set Values</button>
+    </div>
+</form>

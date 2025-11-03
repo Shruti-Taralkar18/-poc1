@@ -1,0 +1,51 @@
+<div class="row">
+    <div class="col-3">
+        <div class="p-4" [ngClass]="divClassName">
+            Div-{{divClassName}}
+        </div>
+    </div>
+    <div class="col-3">
+        <div [class]="'p-4 ' + divClassName">
+            Div-{{divClassName}}
+        </div>
+    </div> 
+    <div class="col-3">
+        <div class="p-4" [ngStyle]="{'background-color':divClassName}">
+            Div-{{divClassName}}
+        </div>
+    </div>
+    <div class="col-3">
+        <div class="p-4" [style.color]="divClassName">
+            Div-{{divClassName}}
+        </div>
+    </div>
+</div>
+<div class="row p-3">
+    <div class="col-3">
+        <input type="text" [(ngModel)]="divClassName"/>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-4">
+          <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Sr.No</th>
+                    <th>Name</th>
+                    <th>City</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (item of studentList; track $index) {
+                    <tr>
+                    <td [ngClass]="item.status == true ?'bg-success':'bg-danger'">{{$index+1}}</td>
+                    <td [ngClass]="item.status==true?'bg-success':'bg-danger'">{{item.name}}</td>
+                    <td [class]="item.status==true?'bg-success':'bg-danger'">{{item.city}}</td> 
+                  <!-- last column by using property binding -->
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,35 @@
+<p>user works!</p>
+<!-- <input type="text" value="Hi From User Page"/> -->
+<div class="row">
+    <div class="col-6">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Sr.No</th>
+                    <th>Name</th>
+                    <th>User Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (item of userList; track $index) {
+                <tr>
+                    <td>{{$index+1}}</td>
+                    <td>{{item.name}}</td>
+                    <td>{{item.username}}</td>
+                    <td>{{item.email}}</td>
+                    <td>{{item.phone}}</td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class="col-6">
+        <select name="" id="" class="form-select">
+            @for (item of departmentArray; track $index) {
+                <option value="">{{item.departmentName}}</option>
+            }
+        </select>
+    </div>
+</div>

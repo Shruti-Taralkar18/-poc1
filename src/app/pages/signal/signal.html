@@ -1,0 +1,18 @@
+<p>signal works!</p>
+<p>{{courseName}}</p>  
+<div>{{angularVersion()}}</div> 
+<div>{{cousreDuration()}}</div>
+<br>
+<button (click)="changedDuration()">Changed Duration</button>
+<br><br>
+<h5>For Array</h5>
+{{cityList1()}}
+<button (click)="addCity1()">Add City(set())</button>
+<br><br>
+{{cityList()}}
+<button (click)="addCity('Nagpur')">Add City(update())</button>
+<br><br>
+<h5>For Object</h5>
+{{studentObj().name}} ---- {{studentObj().city}}
+<button (click)="changeCity()">Change City</button>
+

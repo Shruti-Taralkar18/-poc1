@@ -1,0 +1,50 @@
+<h2 style="text-align: center;" class="mt-3">Template Driven Form!</h2>
+<br>
+
+<div class="box">
+  <form #userForm="ngForm" (ngSubmit)="addUser(userForm)">
+    
+    <label class="heading" style="margin-right: 30%;">Name<span class="error">*</span></label><br>
+    <input class="field" required #name="ngModel" type="text" name="name" placeholder="Enter Your Name" ngModel/><br>
+    <span class="error" *ngIf="name.invalid && name.touched">Name is a required field</span>
+    <br><br>
+
+    <label class="heading" style="margin-right: 28%;">Password<span class="error">*</span></label><br>
+    <input class="field" required minlength="5" #password="ngModel" type="password" name="password" placeholder="Enter Your Password" ngModel/><br>
+    <span class="error" *ngIf="password.invalid && password.touched">Password is required with minimum 5 characters</span>
+    <br><br>
+                                      
+    <label class="heading" style="margin-right: 31%;">Email<span class="error">*</span></label><br>
+    <input class="field" required email #email="ngModel" type="email" name="email" placeholder="Enter Your Email" ngModel
+    /><br>
+    <!-- <span class="error" *ngIf="email.errors?.['required'] && email.touched">Email is required</span> -->
+    <span class="error" *ngIf="email.invalid && email.touched">Please enter a valid email</span>
+    <br><br>
+
+    <label class="heading" style="margin-right: 24%;">Phone Number<span class="error">*</span></label><br>
+    <input class="field" required pattern="^[0-9]{10}$" minlength="10" maxlength="10" #phone="ngModel" type="tel" name="phone" placeholder="Enter Your Number" ngModel
+    /><br>
+    <span class="error" *ngIf="phone.invalid && phone.touched">Phone number is required with 10 digits</span>
+    <br><br>
+
+    <label class="heading" style="margin-right: 29%;">Address<span class="error">*</span></label><br>
+   <textarea class="field" required pattern="[a-zA-Z0-9.,\s]+" #address="ngModel" name="address" placeholder="Enter Your Address" rows="3" cols="30" ngModel
+></textarea>
+<br>
+    <span class="error" *ngIf="address.invalid && address.touched">Address is a required field</span>
+    <br><br>
+
+    <label class="heading" style="margin-right: 30%;">Gender<span class="error">*</span></label><br>
+    <select class="range" required #gender="ngModel" name="gender" ngModel style="margin-right: 10%;">
+      <option value="">Select Gender</option>
+      <option value="male">Male</option>
+      <option value="female">Female</option>
+    </select><br>
+    <span class="error" *ngIf="gender.invalid && gender.touched">Please select a gender</span>
+    <br><br>
+
+    <button [disabled]="userForm.invalid" class="btn btn-dark">Add User</button>
+  </form>
+</div>
+<br><br>
+

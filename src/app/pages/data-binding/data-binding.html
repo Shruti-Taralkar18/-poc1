@@ -1,0 +1,54 @@
+<p>data-binding works!</p>
+<h2>Hi From Data Binding Page</h2>
+<br><br>
+<div class="row">
+    <div class="col-3">
+        Course Name : <span>{{courseName}}</span>
+    </div>
+    <div class="col-3">
+        Duration : {{courseDuration}}
+    </div>
+    <div class="col-3">
+        Status : <label for="">{{isActive}}</label>
+    </div>
+</div><br>
+<div class="row">
+    <div class="col-3">
+        <input type="text" [value]="courseName">
+    </div>
+    <div [class]="myClassName" class="col-3">
+        <input type="text" [(ngModel)]="courseName" />
+    </div>
+    <div class="col-1">
+        <input [type]="myInputType">
+    </div>
+    <div class="col-1">
+        <input [type]="myInputType2" [checked]="isActive">
+    </div>
+</div>
+<br>
+<div class="row">
+    <div class="col-3">
+        <button class="btn btn-primary" (click)="showAlert()">Show Alert</button>
+    </div>
+    <div class="col-3">
+        <button class="btn btn-primary" (click)="changeCourseName('React JS')">Set React</button>
+        <button class="btn btn-primary" (click)="changeCourseName('DotNet')">Set Dot Net</button>
+    </div>
+    <div class="col-3">
+        <select [(ngModel)]="selectedCityName" (change)="onCityChange()">
+        <option value="Nagpur">Nagpur</option>
+        <option value="Mumbai">Mumbai</option>
+        <option value="Pune">Pune</option>
+        </select>
+    </div>
+    <div class="col-3">
+        City : {{selectedCityName}}
+    </div>
+
+</div>
+<div class="row mt-4">
+    <div class="col-3">
+        <button (mouseenter)="mouseEnterIn()">Mouse Hover</button>
+    </div>
+</div>

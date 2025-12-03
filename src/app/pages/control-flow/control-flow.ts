@@ -22,10 +22,10 @@ isStudentActive=signal<boolean>(true);
 // }
 cityList:string []=["Mumbai","Pune","Nagpur","Thane"];
 studentList=[
-  {name: 'Abc',city:'Mumbai',status:'true'},
-  {name:'Bcd',city:'Pune',status:'false'},
-  {name:'Cde',city:'Mumbai',status:'true'},
-  {name:'Def',city:'Nagpur',status:'false'}
+  {name: 'Abc',city:'Mumbai',status:true},
+  {name:'Bcd',city:'Pune',status:false},
+  {name:'Cde',city:'Mumbai',status:true},
+  {name:'Def',city:'Nagpur',status:false}
 ]
 hideText(){
   this.isTextVisible.set(false);

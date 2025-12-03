@@ -43,6 +43,7 @@
             <option>ABC Caste</option>
             <option>DEF Caste</option>
             <option>GHI Caste</option>
+            <option>JKLM Caste</option>
             <option>Other</option>
         </select>
     </div>
@@ -57,6 +58,9 @@
         }
         @else if(selectedCaste=='ABC Caste'){
             <span>ABC</span>
+        }
+        @else if (selectedCaste=='JKLM Caste') {
+            <span>JKLM</span>
         }
         @else{
             <span>Enter Caste</span>
@@ -87,6 +91,7 @@
                     <th>Name</th>
                     <th>City</th>
                     <th>Status</th>
+                    <th>Status</th>
                 </tr>
             </thead>
             <tbody>
@@ -95,8 +100,17 @@
                     <td>{{$index+1}}</td>
                     <td>{{item.name}}</td>
                     <td>{{item.city}}</td>
-                    <td>{{item.status?'Active':'Deactive'}}
-                        {{item.status}}
+                    <!-- Done using ternary operator -->
+                    <td>
+                        {{item.status? 'Active' : 'De-Active'}}
+                    </td>
+                    <!-- Done using if else -->
+                    <td>
+                        @if(item.status==true){
+                            <h6>Active</h6>
+                        }@else {
+                            <span>De-Active</span>
+                        }
                     </td>
                 </tr>
                 }

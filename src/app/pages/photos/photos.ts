@@ -29,13 +29,13 @@ export class Photos implements OnInit {
   }
   onSavePhoto(){
     this.http.post("https://jsonplaceholder.typicode.com/photos",this.newPhoto).subscribe((response:any)=>{
-      alert("API call success");
+      alert("API call successful");
       this.getAllPhotos();
     })
   }
   onUpdatePhoto(){
     this.http.put("https://jsonplaceholder.typicode.com/photos/"+this.newPhoto.id,this.newPhoto).subscribe((response:any)=>{
-      alert("API call success");
+      alert("API call successful");
       this.getAllPhotos();
     })
   }
@@ -43,7 +43,7 @@ onDelete(id:number){
   const isDelete=confirm("Are you sure you want to delete");
 if(isDelete==true){
    this.http.delete("https://jsonplaceholder.typicode.com/photos/"+id).subscribe((response:any)=>{
-      alert("API call success");
+      alert("API call successful");
       this.getAllPhotos();
     })
 }

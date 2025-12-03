@@ -48,4 +48,31 @@
             </tbody>
         </table>
     </div>
+    <div class="col-3" [ngClass]="themeColor" [ngStyle]="{color:textColor,'font-size':'20px'}">
+        <span>Using ngclass and assigning value to the variable</span>
+    </div>
+    <div [class]="'col-3 '+themeColor" [ngStyle]="{color:textColor}">
+        <span>Using property binding and concatenation</span>
+    </div>
 </div>
+<hr>
+<div class="row mt-4 p-3" [ngClass]="themeColor" [ngStyle]="{color:textColor}">
+    <div class="col-3">
+        <button class="btn btn-primary" (click)="themeColor='bg-light'; textColor='red'">Light Theme</button>
+    </div>
+    <div class="col-3">
+        <button class="btn btn-dark" (click)="themeColor='bg-dark'; textColor='white'">Dark Theme</button>
+    </div>
+    <div class="col-3">
+        <button class="btn btn-success" (click)="themeColor='bg-success'; textColor='yellow'">Success Theme</button>
+    </div>
+    <div class="col-3">
+        <button class="btn btn-warning" (click)="themeColor='bg-warning'; textColor='blue'">Warning Theme</button>
+    </div>
+    </div>
+    <hr>
+    <div class="row">
+        <div class="col-3" [ngStyle]="myCss">
+            Hello
+        </div>
+    </div>

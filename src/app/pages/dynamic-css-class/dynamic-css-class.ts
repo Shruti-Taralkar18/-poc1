@@ -16,4 +16,11 @@ studentList=[
   {name:'Cde',city:'Mumbai',status:true},
   {name:'Def',city:'Nagpur',status:false}
 ]
+themeColor:string="bg-info";
+textColor="red";
+myCss:any={
+  'background-color':'yellow',
+  'font-size':'20px',
+  'color':'blue'
+}
 }

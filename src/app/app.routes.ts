@@ -12,6 +12,7 @@ import { ReactiveForm1 } from './pages/reactive-form1/reactive-form1';
 import { Signup } from './pages/signup/signup';
 import { Notfound } from './pages/notfound/notfound';
 import { Photos } from './pages/photos/photos';
+import { Customers } from './pages/customers/customers';
 
 export const routes: Routes = [
     {
@@ -62,6 +63,10 @@ export const routes: Routes = [
     {
       path:"photos",
       component:Photos  
+    },
+    {
+      path:"customers",
+      component:Customers
     },
     //wildcard route
     {

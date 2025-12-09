@@ -1,16 +1,18 @@
+import { JsonPipe } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { Component, OnInit, inject } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, NgForm } from '@angular/forms';
 
 @Component({
   selector: 'app-photos',
-  imports: [FormsModule],
+  imports: [FormsModule,JsonPipe],
   templateUrl: './photos.html',
   styleUrl: './photos.css',
 })
 export class Photos implements OnInit {
   photoList: any[] = [];
   http = inject(HttpClient);
+  isFormSubmitted: boolean = false;
   newPhoto: any = {
     albumId: 0,
     id: 0,
@@ -29,13 +31,18 @@ export class Photos implements OnInit {
         this.photoList = result;
       });
   }
-  onSavePhoto() {
-    this.http
+  onSavePhoto(myForm:NgForm) {
+    this.isFormSubmitted=true;
+    if(myForm.valid){
+      this.http
       .post('https://jsonplaceholder.typicode.com/photos', this.newPhoto)
       .subscribe((response: any) => {
         alert('API call successful');
         this.getAllPhotos();
+        myForm.reset();
+        this.isFormSubmitted=false;
       });
+    }
   }
   onUpdatePhoto() {
     this.http

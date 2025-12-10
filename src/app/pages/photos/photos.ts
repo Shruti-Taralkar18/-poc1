@@ -2,6 +2,7 @@ import { JsonPipe } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { Component, OnInit, inject } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
+import { UserService } from '../../services/user-service';
 
 @Component({
   selector: 'app-photos',
@@ -20,16 +21,31 @@ export class Photos implements OnInit {
     url: '',
     thumbnailUrl: '',
   };
+  constructor(private userSr:UserService){
+    debugger;
+   const sum=this.userSr.getAdditionTwoNo(14,18);
+  }
 
   ngOnInit(): void {
     this.getAllPhotos();
   }
-  getAllPhotos() {
-    this.http
-      .get('https://jsonplaceholder.typicode.com/photos?_limit=10')
-      .subscribe((result: any) => {
-        this.photoList = result;
-      });
+
+  // //api call done directly in the ts without service 
+  // getAllPhotos() {
+  //   this.http
+  //     .get('https://jsonplaceholder.typicode.com/photos?_limit=10')
+  //     .subscribe((result: any) => {
+  //       this.photoList = result;
+  //     });
+  // }
+
+  //api call done via service
+  getAllPhotos(){
+    this.userSr.getAllPhotos().subscribe({
+      next:(res:any)=>{
+        this.photoList=res;
+      }
+    })
   }
   onSavePhoto(myForm:NgForm) {
     this.isFormSubmitted=true;

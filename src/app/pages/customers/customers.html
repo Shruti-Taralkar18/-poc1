@@ -1,7 +1,7 @@
 <div class="container mt-4">
 
     <h3 class="text-center mb-4 fw-bold">User CRUD Operation</h3>
-
+<app-alert></app-alert>
     <div class="row">
 
         <div class="col-8">
@@ -19,9 +19,9 @@
                             <div class="card user-card shadow-sm p-3">
                                 <h5><b>Name:</b> {{item.fullName}}</h5>
                                 <p><b>Email:</b> {{item.emailId}}</p>
-                                <p><b>Mobile:</b> {{item.mobileNo}}</p>
-                                <p><b>Password:</b> {{item.password}}</p>
-                              <div class="mt-2">
+                               <p><b>Mobile:</b> {{item.mobileNo}}</p>
+                             <p><b>Password:</b> {{item.password}}</p>
+                              <div class="mt-2" style="display: flex;align-items: center;gap: 10px;">
                                 <button class="btn btn-success btn-sm" (click)="onEdit(item)">Edit</button>
                                 <button class="btn btn-danger btn-sm">Delete</button>
                               </div>
@@ -37,7 +37,7 @@
 
         <div class="col-4">
 
-            <div class="card shadow-sm">
+            <div class="card shadow-sm sticky-form">
                 <div class="card-header bg-warning fw-bold">
                     User Form
                 </div>
@@ -99,7 +99,7 @@
                                <span>Required Field</span>
                             }
                              @if(userForm.controls['password'].errors?.['minlength']){
-                               <span>Minimum 5 characters</span>
+                               <span>Minimum 5 characters required</span>
                             }
                            </div>
                         }

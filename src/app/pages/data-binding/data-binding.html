@@ -52,3 +52,101 @@
         <button (mouseenter)="mouseEnterIn()">Mouse Hover</button>
     </div>
 </div>
+<br><br>
+<div class="row p-4">
+    <div class="col-3">
+        <h5>UpperCasePipe</h5>
+        courseName : {{courseName}}
+        <br>
+        upperCase : {{courseName | uppercase}}
+    </div>
+    <div class="col-3">
+        <h5>LowerCasePipe</h5>
+        courseName : {{courseName}}
+        <br>
+        lowerCase : {{courseName | lowercase}}
+    </div>
+     <div class="col-3">
+        <h5>TitleCasePipe</h5>
+        courseName : {{course2}}
+        <br>
+        titleCase : {{course2 | titlecase}}
+    </div>
+</div>
+<br>
+<hr>
+<div class="row p-4">
+    <h5>SlicePipe</h5>
+    <div class="col-3">
+        rollNoList => {{rollNoList}}
+    </div>
+    <div class="col-3">
+        slice => {{rollNoList | slice:0:5}}
+    </div>
+     <div class="col-3">
+        slice => {{rollNoList | slice:3}}
+    </div>
+     <div class="col-3">
+        slice => {{myInputType2 | slice:0:3}}
+    </div>
+</div>
+<br>
+<hr>
+<div class="row p-4">
+    <h5>DatePipe</h5>
+    <div class="col-3">
+        currentDate => {{currentDate}}
+    </div>
+    <div class="col-3">
+        currentDate => {{currentDate | date}}
+    </div>
+     <div class="col-3">
+        dd-MM-yy => {{currentDate | date:'dd-MM-yy'}}
+        <br>
+        dd-MMM-yy => {{currentDate | date:'dd-MMM-yy'}}
+        <br>
+        dd-MMMM-yy => {{currentDate | date:'dd-MMMM-yy'}}
+        <br>
+        dd-MM-yyyy => {{currentDate | date:'dd-MM-yyyy'}}
+        <br>
+        dd/MMMM/yyyy => {{currentDate | date:'dd/MMMM/yyyy'}}
+    </div>
+    <div class="col-3">
+        time => {{currentDate | date:'hh:mm:ss'}}
+        <br>
+        shortTime => {{currentDate | date:'hh:mm'}}
+        <br>
+        FulTime => {{currentDate | date:'hh:mm:ss a'}}
+    </div>
+</div>
+<br>
+<hr>
+<div class="row p-4">
+    <div class="col-3">
+        <h5> JsonPipe</h5>
+        <h6>Without using JsonPipe</h6>
+        studentObj => {{studentObj}}
+    </div>
+    <div class="col-3">
+        <br>
+        <h6>Using JsonPipe</h6>
+         studentObj => {{studentObj | json}}
+    </div>
+    
+</div>
+<br><hr>
+<div class="row p-4">
+    <div class="col-4">
+        <h5> Custom Pipe (NaPipe name given to the pipe)</h5>
+         name => {{studentObj2.name}}
+         <br>
+          city => {{studentObj2.city | na}}
+          <br>
+           state => {{studentObj2.state | na}}
+           <br>
+            mobileNo => {{studentObj2.contact.mobileNo |na}}
+            <br>
+             email => {{studentObj2.contact.email}}
+    </div>
+</div>
+<br><br>

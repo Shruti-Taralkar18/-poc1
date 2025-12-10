@@ -3,10 +3,12 @@ import { HttpClient } from '@angular/common/http';
 import { Component, inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Observable } from 'rxjs';
+import { UserService } from '../../services/user-service';
+import { Alert } from "../../reusableComponent/alert/alert";
 
 @Component({
   selector: 'app-customers',
-  imports: [ReactiveFormsModule,AsyncPipe],
+  imports: [ReactiveFormsModule, AsyncPipe, Alert],
   templateUrl: './customers.html',
   styleUrl: './customers.css',
 })
@@ -21,8 +23,12 @@ export class Customers {
   isFormSubmitted:boolean=false;
   http = inject(HttpClient);
   userList$:Observable<any[]>;
+  userSrv=inject(UserService);
 
   constructor(){
+    debugger;
+    const result=this.userSrv.getAdditionTwoNo(12,6);
+    const vsersion=this.userSrv.myAppVersion;
     this.userList$=this.http.get<any[]>('https://api.freeprojectapi.com/api/GoalTracker/getAllUsers');
   }
   onSaveUser() {
@@ -48,7 +54,7 @@ export class Customers {
         alert('User saved successfully');
       },
       error: (error: any) => {
-        alert('Error while saving user');
+        alert('Error while saving the User');
       },
     });
   }

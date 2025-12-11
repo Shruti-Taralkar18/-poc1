@@ -5,10 +5,12 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { Observable } from 'rxjs';
 import { UserService } from '../../services/user-service';
 import { Alert } from "../../reusableComponent/alert/alert";
+import { Tabs } from "../../reusableComponent/tabs/tabs";
+import { Highlight } from "../../directives/highlight";
 
 @Component({
   selector: 'app-customers',
-  imports: [ReactiveFormsModule, AsyncPipe, Alert],
+  imports: [ReactiveFormsModule, AsyncPipe, Alert, Tabs, Highlight],
   templateUrl: './customers.html',
   styleUrl: './customers.css',
 })
@@ -24,9 +26,9 @@ export class Customers {
   http = inject(HttpClient);
   userList$:Observable<any[]>;
   userSrv=inject(UserService);
-
+  selectedViewName:string='List View';
   constructor(){
-    debugger;
+    
     const result=this.userSrv.getAdditionTwoNo(12,6);
     const vsersion=this.userSrv.myAppVersion;
     this.userList$=this.http.get<any[]>('https://api.freeprojectapi.com/api/GoalTracker/getAllUsers');
@@ -68,4 +70,7 @@ export class Customers {
   });
 }
 
+onSelectTab(tab:string){
+this.selectedViewName=tab;
+}
 }

@@ -3,10 +3,12 @@ import { HttpClient } from '@angular/common/http';
 import { Component, OnInit, inject } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
 import { UserService } from '../../services/user-service';
+import { Alert } from "../../reusableComponent/alert/alert";
+import { Tabs } from "../../reusableComponent/tabs/tabs";
 
 @Component({
   selector: 'app-photos',
-  imports: [FormsModule,JsonPipe],
+  imports: [FormsModule, JsonPipe, Alert, Tabs],
   templateUrl: './photos.html',
   styleUrl: './photos.css',
 })
@@ -14,6 +16,7 @@ export class Photos implements OnInit {
   photoList: any[] = [];
   http = inject(HttpClient);
   isFormSubmitted: boolean = false;
+  myTabList:string[]=['BasicInfo','Project','Task','Photos','Contact'];
   newPhoto: any = {
     albumId: 0,
     id: 0,
@@ -22,7 +25,7 @@ export class Photos implements OnInit {
     thumbnailUrl: '',
   };
   constructor(private userSr:UserService){
-    debugger;
+    
    const sum=this.userSr.getAdditionTwoNo(14,18);
   }
 

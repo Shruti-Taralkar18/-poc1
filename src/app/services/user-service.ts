@@ -8,7 +8,7 @@ export class UserService {
   myAppVersion:string="V-1001";
   http=inject(HttpClient);
   getAdditionTwoNo(num1:number,num2:number){
-    debugger;
+    
      return num1+num2;
   }
   getAllPhotos(){

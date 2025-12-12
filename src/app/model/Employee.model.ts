@@ -36,3 +36,10 @@ export class EmployeeModel {
     this.salary = 0;
   }
 }
+export interface PhotoModel{
+  albumId:number;
+  id:number;
+  title:string;
+  url:string;
+  thumbnailUrl:string;
+}

@@ -5,6 +5,7 @@ import { FormsModule, NgForm } from '@angular/forms';
 import { UserService } from '../../services/user-service';
 import { Alert } from "../../reusableComponent/alert/alert";
 import { Tabs } from "../../reusableComponent/tabs/tabs";
+import { PhotoModel } from '../../model/Employee.model';
 
 @Component({
   selector: 'app-photos',
@@ -13,7 +14,7 @@ import { Tabs } from "../../reusableComponent/tabs/tabs";
   styleUrl: './photos.css',
 })
 export class Photos implements OnInit {
-  photoList: any[] = [];
+  photoList: PhotoModel[] = [];
   http = inject(HttpClient);
   isFormSubmitted: boolean = false;
   myTabList:string[]=['BasicInfo','Project','Task','Photos','Contact'];

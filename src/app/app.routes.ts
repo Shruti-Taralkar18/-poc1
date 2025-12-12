@@ -13,64 +13,90 @@ import { Signup } from './pages/signup/signup';
 import { Notfound } from './pages/notfound/notfound';
 import { Photos } from './pages/photos/photos';
 import { Customers } from './pages/customers/customers';
+import { Login } from './pages/login/login';
+import { Layout } from './pages/layout/layout';
+import { authGuard } from './guard/auth-guard';
 
 export const routes: Routes = [
     {
         path:'',
-        redirectTo:"dataBinding",
+        redirectTo:"login",
         pathMatch:"full"
     },
     {
+        path:"login",
+        component:Login
+    },
+    {
+        path:'',
+        component:Layout,
+        children:[
+           {
         path:"user-page",
-        component:User
+        component:User,
+        canActivate:[authGuard]
     },
     {
         path:"dataBinding",
-        component:DataBinding
+        component:DataBinding,
+        canActivate:[authGuard]
     },
     {
         path:"controlFlow",
-        component:ControlFlow
+        component:ControlFlow,
+        canActivate:[authGuard]
     },
     {
         path:"dynamicCss",
-        component:DynamicCssClass
+        component:DynamicCssClass,
+        canActivate:[authGuard]
     },
     {
         path:"employee",
-        component:EmployeeComponent
+        component:EmployeeComponent,
+        canActivate:[authGuard]
     },
     {
         path:"signal",
-        component:Signal
+        component:Signal,
+        canActivate:[authGuard]
     },
     {
         path:"templateForm",
-        component:TemplateForm
+        component:TemplateForm,
+        canActivate:[authGuard]
     },
     {
         path:"reactiveForm",
-        component:ReactiveForm
+        component:ReactiveForm,
+        canActivate:[authGuard]
     },
     {
         path:"reactiveForm1",
-        component:ReactiveForm1
+        component:ReactiveForm1,
+        canActivate:[authGuard]
     },
     {
         path:"signup",
-        component:Signup
+        component:Signup,
+        canActivate:[authGuard]
     },
     {
       path:"photos",
-      component:Photos  
+      component:Photos,
+      canActivate:[authGuard]  
     },
     {
       path:"customers",
-      component:Customers
+      component:Customers,
+      canActivate:[authGuard]
+    },
+        ]
     },
     //wildcard route
     {
         path:"**",
         component:Notfound
     } 
+    
 ];

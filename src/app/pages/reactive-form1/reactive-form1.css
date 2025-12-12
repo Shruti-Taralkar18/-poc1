@@ -38,7 +38,7 @@ header h1 {
 }
 
 form {
-  width: 30%;
+  width: 25%;
   /* max-width: 40rem; */
   margin: 3rem auto;
   padding: 2rem;
@@ -149,7 +149,7 @@ hr {
 }
 
 form{
-height: 480px;
+height: 470px;
 }
 .button {
   padding: 0.5rem 1rem;

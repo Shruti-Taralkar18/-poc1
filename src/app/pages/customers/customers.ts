@@ -30,7 +30,7 @@ export class Customers {
   constructor(){
     
     const result=this.userSrv.getAdditionTwoNo(12,6);
-    const vsersion=this.userSrv.myAppVersion;
+    const version=this.userSrv.myAppVersion;
     this.userList$=this.http.get<any[]>('https://api.freeprojectapi.com/api/GoalTracker/getAllUsers');
   }
   onSaveUser() {

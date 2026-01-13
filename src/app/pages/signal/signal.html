@@ -16,3 +16,15 @@
 {{studentObj().name}} ---- {{studentObj().city}}
 <button (click)="changeCity()">Change City</button>
 
+<br><br><br>
+
+<!-- One way of doing this increament and decreament -->
+<!-- <button (click)="updateValue('dec')">Decreament</button>
+<h4>{{count()}}</h4>
+<button (click)="updateValue('inc')">Increament</button> -->
+
+<!-- Another way of doing increament and decreament -->
+ <br><br><br>
+ <button (click)="count.set(count()-1)">Decreament</button>
+<h4>{{count()}}</h4>
+<button (click)="count.set(count()+1)">Increament</button>

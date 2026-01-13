@@ -1,4 +1,4 @@
-import { Component,signal } from '@angular/core';
+import { Component,effect,signal } from '@angular/core';
 
 @Component({
   selector: 'app-signal',
@@ -37,5 +37,19 @@ export class Signal {
     //   name:"ABC",
     //   city:"Pune"
     // })
+  }
+  count=signal(10);
+  // updateValue(val:string){
+  //    if(val=='inc'){
+  //     this.count.set(this.count()+1)
+  //    }
+  //    else[
+  //     this.count.set(this.count()-1)
+  //    ]
+  // }
+  constructor(){
+    effect(()=>{
+      console.log(this.count());
+    })
   }
 }
